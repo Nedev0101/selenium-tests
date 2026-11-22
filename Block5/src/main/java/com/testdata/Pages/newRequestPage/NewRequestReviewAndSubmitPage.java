@@ -1,7 +1,9 @@
 package com.testdata.Pages.newRequestPage;
 
-import com.testdata.testdata.Models.ReviewAndSubmitFromData;
-import com.testdata.testdata.pages.FormPage;
+
+import com.testdata.Models.ReviewAndSubmitFromData;
+
+import com.testdata.Pages.FormPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;

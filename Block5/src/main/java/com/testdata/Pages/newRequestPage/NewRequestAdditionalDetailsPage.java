@@ -1,7 +1,9 @@
 package com.testdata.Pages.newRequestPage;
 
-import com.testdata.testdata.Models.AdditionalDetailsFromData;
-import com.testdata.testdata.pages.FormPage;
+
+import com.testdata.Models.AdditionalDetailsFromData;
+
+import com.testdata.Pages.FormPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -10,10 +12,12 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class NewRequestAdditionalDetailsPage extends FormPage<AdditionalDetailsFromData> {
 
     private static final By TERMS_BUTTON = By.xpath("//*[@data-testid='cs-new-request-agree-terms']");
-    WebDriverWait wait;
+//    WebDriverWait wait;
 
     public NewRequestAdditionalDetailsPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
+        this.driver = driver;
+        this.wait = wait;
     }
 
     @Override

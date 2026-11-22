@@ -2,18 +2,14 @@ package com.testdata;
 
 import com.testdata.Base.BaseTest;
 import com.testdata.Components.Header;
+import com.testdata.Models.AdditionalDetailsFromData;
+import com.testdata.Models.BasicInfoFromData;
+import com.testdata.Models.ContactInformationFromData;
+import com.testdata.Models.LocationDetailsFromData;
 import com.testdata.Pages.LoginPage;
 import com.testdata.Pages.MyRequestsPage;
 import com.testdata.Pages.RequestDetailPage;
-import com.testdata.Pages.newRequestPage.NewRequestAdditionalDetailsPage;
-import com.testdata.Pages.newRequestPage.NewRequestBasicInfoPage;
-import com.testdata.Pages.newRequestPage.NewRequestContactInformationPage;
-import com.testdata.Pages.newRequestPage.NewRequestLocationDetailsPage;
-import com.testdata.Pages.newRequestPage.NewRequestReviewAndSubmitPage;
-import com.testdata.testdata.Models.AdditionalDetailsFromData;
-import com.testdata.testdata.Models.BasicInfoFromData;
-import com.testdata.testdata.Models.ContactInformationFromData;
-import com.testdata.testdata.Models.LocationDetailsFromData;
+import com.testdata.Pages.newRequestPage.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -52,29 +48,29 @@ public class E2ERequest extends BaseTest {
     void verifyRequestDetailsPage() {
         header.openNewRequest();
 
-        com.testdata.testdata.Models.BasicInfoFromData basicInfo = new BasicInfoFromData(
+        com.testdata.Models.BasicInfoFromData basicInfo = new BasicInfoFromData(
                 "Issue Title",
-                "This is a high priority request",
+                "This is a high priority request showing something happened in the road",
                 "11/10/2026",
                 "Roads & Infrastructure",
                 "High",
                 true);
 
-        com.testdata.testdata.Models.LocationDetailsFromData locationData = new LocationDetailsFromData(
+        com.testdata.Models.LocationDetailsFromData locationData = new LocationDetailsFromData(
                 "Main Street 1",
                 "Sofia",
                 "1000",
                 "Near city center"
         );
 
-        com.testdata.testdata.Models.ContactInformationFromData contactInfoData = new ContactInformationFromData(
+        com.testdata.Models.ContactInformationFromData contactInfoData = new ContactInformationFromData(
                 "EMAIL",
                 "john@example.com",
                 "088123",
                 "123123"
         );
 
-        com.testdata.testdata.Models.AdditionalDetailsFromData additionalDetailsData = new AdditionalDetailsFromData(true);
+        com.testdata.Models.AdditionalDetailsFromData additionalDetailsData = new AdditionalDetailsFromData(true);
 
         newRequestBasicInfoPage.fillForm(basicInfo);
         newRequestBasicInfoPage.submitForm();

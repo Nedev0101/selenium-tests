@@ -1,7 +1,7 @@
 package com.testdata.Pages;
 
-import com.testdata.testdata.Models.LoginForm;
-import com.testdata.testdata.pages.FormPage;
+
+import com.testdata.Models.LoginForm;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;

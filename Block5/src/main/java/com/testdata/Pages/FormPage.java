@@ -1,6 +1,7 @@
 package com.testdata.Pages;
 
-import com.testdata.testdata.Base.BasePage;
+
+import com.testdata.Base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;

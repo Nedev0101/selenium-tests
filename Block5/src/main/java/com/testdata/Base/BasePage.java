@@ -1,6 +1,5 @@
 package com.testdata.Base;
 
-import com.testdata.Pages.newRequestPage.NewRequestPage;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -20,11 +19,9 @@ public abstract class BasePage {
     protected WebDriver driver;
 
     protected BasePage(WebDriver driver, WebDriverWait wait) {
-//        this.driver = driver;
-//        this.wait = wait;
+        this.driver = driver;
+        this.wait = wait;
     }
-
-    protected NewRequestPage newRequestPage;
 
     public BasePage() {
 

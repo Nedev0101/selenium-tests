@@ -1,27 +1,76 @@
 package com.testdata;
 
 import com.testdata.Base.BaseTest;
+
+import com.testdata.Pages.newRequestPage.NewRequestBasicInfoPage;
+import com.testdata.Pages.newRequestPage.NewRequestLocationDetailsPage;
+import com.testdata.Pages.newRequestPage.NewRequestContactInformationPage;
+import com.testdata.Pages.newRequestPage.NewRequestAdditionalDetailsPage;
+import com.testdata.Pages.newRequestPage.NewRequestReviewAndSubmitPage;
 import com.testdata.Components.Header;
-import com.testdata.Models.NewRequestForm;
 import com.testdata.Pages.LoginPage;
-import com.testdata.Pages.newRequestPage.NewRequestPage;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class NewRequest extends BaseTest {
 
     @Test
     void createRequest() {
+
         LoginPage loginPage = new LoginPage(driver, wait, BASE_URL);
         loginPage.open();
         loginPage.login("john@example.com", "password123");
 
-        NewRequestForm request = new NewRequestForm("Road damage", "Roads & Infrastructure", "High");
-
         Header header = new Header(driver, wait);
         header.openNewRequest();
 
-        NewRequestPage newRequestPage = new NewRequestPage(driver, wait);
-        newRequestPage.fillForm(request);
-        newRequestPage.submitRequest();
+        NewRequestBasicInfoPage basicInfo =
+                new NewRequestBasicInfoPage(driver, wait);
+
+        basicInfo.fillForm(new Models.BasicInfoFromData(
+                "Road damage",
+                "Road damage description describing some accident on the main street of the city next to the bridge",
+                "11/21/2026",
+                "Roads & Infrastructure",
+                "High",
+                false));
+        basicInfo.submitForm();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@name='streetAddress']")));
+
+        NewRequestLocationDetailsPage location =
+                new NewRequestLocationDetailsPage(driver, wait);
+
+        location.fillForm(new Models.LocationDetailsFromData(
+                "Main Street 1",
+                "Sofia",
+                "1000",
+                "Near city center"));
+        location.submitForm();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@id='mui-component-select-contactMethod']")));
+
+
+        NewRequestContactInformationPage contact =
+                new NewRequestContactInformationPage(driver, wait);
+
+        contact.fillForm(new Models.ContactInformationFromData(
+                "EMAIL",
+                "john@example.com",
+                "088123",
+                "123123"));
+        contact.submitForm();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@data-testid='cs-new-request-agree-terms']")));
+
+        NewRequestAdditionalDetailsPage details =
+                new NewRequestAdditionalDetailsPage(driver, wait);
+
+        details.fillForm(new Models.AdditionalDetailsFromData(true));
+        details.submitForm();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[@data-testid='cs-new-request-wizard-submit']")));
+
+        NewRequestReviewAndSubmitPage review =
+                new NewRequestReviewAndSubmitPage(driver, wait);
+
+        review.submitRequest();
     }
 }

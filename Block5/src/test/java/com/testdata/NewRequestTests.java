@@ -1,14 +1,15 @@
 package com.testdata;
 
-import com.testdata.testdata.Base.BaseTest;
-import com.testdata.testdata.Models.AdditionalDetailsFromData;
-import com.testdata.testdata.Models.BasicInfoFromData;
-import com.testdata.testdata.Models.ContactInformationFromData;
-import com.testdata.testdata.Models.LocationDetailsFromData;
-import com.testdata.testdata.components.Header;
-import com.testdata.testdata.pages.LoginPage;
-import com.testdata.testdata.pages.MyRequestsPage;
-import com.testdata.testdata.pages.newRequestPage.*;
+import com.testdata.Base.BaseTest;
+import com.testdata.Components.Header;
+import com.testdata.Models.AdditionalDetailsFromData;
+import com.testdata.Models.BasicInfoFromData;
+import com.testdata.Models.ContactInformationFromData;
+import com.testdata.Models.LocationDetailsFromData;
+import com.testdata.Pages.LoginPage;
+import com.testdata.Pages.MyRequestsPage;
+import com.testdata.Pages.newRequestPage.*;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,8 +47,6 @@ public class NewRequestTests extends BaseTest {
     @Test
     void createHighPriorityRequest() {
 
-        String title = "Unusual traffic";
-
         header.openNewRequest();
 
         var basicInfo = new BasicInfoFromData(
@@ -78,9 +77,6 @@ public class NewRequestTests extends BaseTest {
         AdditionalDetailsFromData additionalDetailsFromData = new AdditionalDetailsFromData(
                 true
         );
-
-        newRequestBasicInfoPage.fillForm(basicInfo);
-        newRequestBasicInfoPage.submitForm();
 
         newRequestLocationDetailsPage.fillForm(locationData);
         newRequestLocationDetailsPage.submitForm();
