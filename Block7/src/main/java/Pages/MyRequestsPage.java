@@ -1,0 +1,98 @@
+package Pages;
+
+
+import Base.BasePage;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import Models.RequestRow;
+import java.util.function.Function;
+import java.util.List;
+import java.util.function.Predicate;
+
+public class MyRequestsPage extends BasePage {
+
+    private static final By FIRST_ROW_TITLE = By.xpath("(//*[@data-field='title'])[2]");
+    private static final By FIRST_ROW_PRIORITY = By.xpath("(//*[@data-field='priority'])[2]");
+    private static final By FIRST_ROW_STATUS = By.xpath("(//*[@data-field='status'])[2]");
+    private static final By FIRST_ROW = By.xpath("(//*[contains(@class,'MuiDataGrid-row')])[1]");
+    private static final By PRIORITY_FILTER = By.xpath("//*[@aria-label='Priority']"); // dropdown-а
+    private static final By FILTERED_PRIORITIES = By.xpath("//div[@data-field='priority']//span[normalize-space()='High']");
+    private static final By REQUEST_ROWS = By.xpath("//div[contains(@class,'MuiDataGrid-row')]");
+    private static final By ROW_TITLE = By.xpath(".//*[@data-field='title']");
+    private static final By ROW_PRIORITY = By.xpath(".//*[@data-field='priority']");
+
+    public static final Function<RequestRow, String> toTitle = RequestRow::title;
+
+    public static final Function<RequestRow, String> toPriority = RequestRow::priority;
+
+    public static final Function<RequestRow, String> normalizedTitle = toTitle.andThen(String::trim).andThen(String::toUpperCase);
+
+    public static final Predicate<RequestRow> isHigh = row -> "HIGH".equalsIgnoreCase(row.priority().trim());
+
+    public static final Predicate<RequestRow> isUrgent = row -> "URGENT".equalsIgnoreCase(row.priority().trim());
+
+    public static final Predicate<RequestRow> isHighOrUrgent = isHigh.or(isUrgent);
+
+    public static final Predicate<RequestRow> isNeitherHighNorUrgent = isHighOrUrgent.negate();
+
+    public String getLatestRequestTitle() {
+        return driver.findElement(FIRST_ROW_TITLE).getText();
+    }
+
+    public String getLatestRequestPriority() {
+        return driver.findElement(FIRST_ROW_PRIORITY).getText();
+    }
+
+    public String getLatestRequestStatus() {
+        return driver.findElement(FIRST_ROW_STATUS).getText();
+    }
+
+    public MyRequestsPage(WebDriver driver, WebDriverWait wait) {
+        super(driver, wait);
+    }
+
+//    public void openLatestRequest() {
+//        click(FIRST_ROW);
+//    }
+
+    public void openLatestRequest() {
+        WebElement firstRow = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(FIRST_ROW)
+        );
+        firstRow.click();
+    }
+
+    public List<RequestRow> requestRows() {
+        return driver.findElements(REQUEST_ROWS).stream()
+                .map(row -> new RequestRow(
+                        row.findElement(ROW_TITLE).getText().trim(),
+                        row.findElement(ROW_PRIORITY).getText().trim()))
+                .toList();
+    }
+
+    public void filterHighPriority() {
+        wait.until(ExpectedConditions.elementToBeClickable(PRIORITY_FILTER)).click();
+    }
+
+//    public List<String> priorities() {
+//        return driver.findElements(FILTERED_PRIORITIES)
+//                .stream()
+//                .map(WebElement::getText)
+//                .toList();
+//    }
+
+    public List<String> titles() {
+        return requestRows().stream()
+                .map(toTitle)
+                .toList();
+    }
+
+    public List<String> priorities() {
+        return requestRows().stream()
+                .map(toPriority)
+                .toList();
+    }
+}
