@@ -1,6 +1,8 @@
 package com.testdata.Pages.newRequestPage;
 
-import com.testdata.testdata.pages.FormPage;
+
+import com.testdata.Models.NewRequestForm;
+import com.testdata.Pages.FormPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -52,7 +54,12 @@ public class NewRequestPage extends FormPage<Object> {
 
     @Override
     public void fillForm(Object formData) {
+        NewRequestForm request = (NewRequestForm) formData;
 
+        inputRequestTitle(request.title());
+        selectCategory();
+        selectPriority();
+        clickOnNext();
     }
 
     @Override

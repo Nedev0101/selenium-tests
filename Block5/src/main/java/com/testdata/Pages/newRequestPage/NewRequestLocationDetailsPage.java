@@ -1,9 +1,13 @@
 package com.testdata.Pages.newRequestPage;
 
-import com.testdata.testdata.Models.LocationDetailsFromData;
-import com.testdata.testdata.pages.FormPage;
+
+import com.testdata.Models.LocationDetailsFromData;
+
+import com.testdata.Pages.FormPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class NewRequestLocationDetailsPage extends FormPage<LocationDetailsFromData> {
@@ -17,6 +21,8 @@ public class NewRequestLocationDetailsPage extends FormPage<LocationDetailsFromD
         super(driver, wait);
     }
 
+    public void click(By locator) {wait.until(ExpectedConditions.elementToBeClickable(locator)).click();}
+
     @Override
     public void fillForm(LocationDetailsFromData formData) {
         inputStreetAddress(formData.address());
@@ -27,27 +33,34 @@ public class NewRequestLocationDetailsPage extends FormPage<LocationDetailsFromD
 
     @Override
     public void submitForm() {
-        click(NEXT_BUTTON);
-
+        wait.until(ExpectedConditions.elementToBeClickable(NEXT_BUTTON)).click();
     }
 
-    public NewRequestLocationDetailsPage inputStreetAddress(String address) {
-        driver.findElement(STREET_ADDRESS).sendKeys(address);
-        return this;
-    }
+public NewRequestLocationDetailsPage inputStreetAddress(String address) {
+    WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(STREET_ADDRESS));
+    field.clear();
+    field.sendKeys(address);
+    return this;
+}
 
     public NewRequestLocationDetailsPage inputCity(String city) {
-        driver.findElement(CITY).sendKeys(city);
+        WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(CITY));
+        field.clear();
+        field.sendKeys(city);
         return this;
     }
 
     public NewRequestLocationDetailsPage inputPostalCode(String postalCode) {
-        driver.findElement(POSTAL_CODE).sendKeys(postalCode);
+        WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(POSTAL_CODE));
+        field.clear();
+        field.sendKeys(postalCode);
         return this;
     }
 
     public NewRequestLocationDetailsPage inputLocationDescription(String location) {
-        driver.findElement(LOCATION).sendKeys(location);
+        WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(LOCATION));
+        field.clear();
+        field.sendKeys(location);
         return this;
     }
 }

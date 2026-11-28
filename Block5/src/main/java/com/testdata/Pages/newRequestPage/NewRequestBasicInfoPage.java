@@ -1,13 +1,15 @@
 package com.testdata.Pages.newRequestPage;
 
-import com.testdata.testdata.Models.BasicInfoFromData;
-import com.testdata.testdata.pages.FormPage;
+import com.testdata.Models.BasicInfoFromData;
+import com.testdata.Pages.FormPage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class NewRequestBasicInfoPage extends FormPage<BasicInfoFromData> {
+
     private static final By REQUEST_TITLE_FIELD = By.xpath("//*[@name='title']");
     private static final By DESCRIPTION = By.xpath("//*[@name='description']");
     private static final By DATE_OF_REQUEST = By.xpath("//*[@name='dateOfRequest']");
@@ -17,26 +19,36 @@ public class NewRequestBasicInfoPage extends FormPage<BasicInfoFromData> {
     private static final By HIGH_PRIORITY = By.xpath("//span[normalize-space()='High']");
     private static final By EMERGENCY_BUTTON = By.xpath("//*[@data-testid='cs-new-request-emergency']");
 
+    public void click(By locator) {wait.until(ExpectedConditions.elementToBeClickable(locator)).click();}
+
     public NewRequestBasicInfoPage(WebDriver driver, WebDriverWait wait) {
         super(driver, wait);
         this.driver = driver;
         this.wait = wait;
     }
 
-    public NewRequestBasicInfoPage inputRequestTitle(String title) {
-        driver.findElement(REQUEST_TITLE_FIELD).sendKeys(title);
-        return this;
-    }
+public NewRequestBasicInfoPage inputRequestTitle(String title) {
+    WebElement field = wait.until(ExpectedConditions.elementToBeClickable(REQUEST_TITLE_FIELD));
+    field.clear();
+    field.sendKeys(title);
+    return this;
+}
 
     public NewRequestBasicInfoPage inputDescription(String description) {
-        driver.findElement(DESCRIPTION).sendKeys(description);
+        WebElement field = wait.until(ExpectedConditions.elementToBeClickable(DESCRIPTION));
+        field.clear();
+        field.sendKeys(description);
         return this;
     }
 
     public NewRequestBasicInfoPage inputDate(String date) {
-        driver.findElement(DATE_OF_REQUEST).sendKeys(date);
+        WebElement field = wait.until(ExpectedConditions.elementToBeClickable(DATE_OF_REQUEST));
+        field.clear();
+        field.sendKeys(date);
         return this;
     }
+
+
     public NewRequestBasicInfoPage clickEmergency() {
         click(EMERGENCY_BUTTON);
         return this;
@@ -72,6 +84,6 @@ public class NewRequestBasicInfoPage extends FormPage<BasicInfoFromData> {
 
     @Override
     public void submitForm() {
-        click(NEXT_BUTTON);
+        wait.until(ExpectedConditions.elementToBeClickable(NEXT_BUTTON)).click();
     }
 }

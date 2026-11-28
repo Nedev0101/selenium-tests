@@ -12,10 +12,10 @@
   <modules>
     <module>Block1MavenTest</module>
       <module>Block2</module>
-      <module>Block3</module>
-<!--    <module>Block3</module>-->
+    <module>Block3</module>
       <module>Block4</module>
     <module>Block5</module>
+    <module>Block6</module>
   </modules>
 
   <build>
