@@ -18,8 +18,10 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import org.openqa.selenium.WebElement;
+
+import java.nio.file.Paths;
+
 
 import java.time.Duration;
 
@@ -147,6 +149,18 @@ public class E2ERequest extends BaseTest {
         newRequestContactInformationPage.fillForm(contactInfoData);
         newRequestContactInformationPage.submitForm();
 
+        String potholePath = Paths.get(
+                "src/test/resources/pothole.png"
+        ).toAbsolutePath().toString();
+
+        WebElement fileInput = wait.until(
+                ExpectedConditions.presenceOfElementLocated(
+                        By.cssSelector("input[type='file']")
+                )
+        );
+
+        fileInput.sendKeys(potholePath);
+
         newRequestAdditionalDetailsPage.fillForm(additionalDetailsData);
         newRequestAdditionalDetailsPage.submitForm();
 
@@ -155,9 +169,13 @@ public class E2ERequest extends BaseTest {
         header.openMyRequests();
         myRequestsPage.openLatestRequest();
 
+        Assertions.assertTrue(wait.until(ExpectedConditions.presenceOfElementLocated(
+                By.xpath("//*[contains(normalize-space(), 'pothole.png')]"))).isDisplayed(), "pothole.png was not found in Attachments");
+
         Assertions.assertAll(() -> Assertions.assertEquals(basicInfo.title(), requestDetailPage.title(), "Request title is incorrect."),
                 () -> Assertions.assertEquals("High", requestDetailPage.priority(), "Priority is incorrect."),
                 () -> Assertions.assertEquals("Submitted", requestDetailPage.status(), "Status is incorrect."),
                 () -> Assertions.assertTrue(requestDetailPage.requestId().matches("REQ-\\d{4}-\\d{6}"), "Request ID format is invalid."));
+
     }
 }
