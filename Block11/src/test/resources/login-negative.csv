@@ -1,0 +1,4 @@
+email,password,expectedMessage
+wrong@example.com,password123,Invalid email or password
+john@example.com,wrong-password,Invalid email or password
+,,Please fill out this field.
