@@ -5,6 +5,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.Objects;
+
 public class TextField {
     private final WebDriverWait wait;
     private final By testIdLocator;
@@ -37,45 +39,31 @@ public class TextField {
     }
 
     public void set(String value) {
-        WebElement root = wait.until(driver -> {
-            WebElement found = driver.findElements(testIdLocator)
-                    .stream()
-                    .findFirst()
-                    .orElse(null);
-
-            if (found != null) {
-                return found;
-            }
-
-            if (nameLocator == null) {
-                return null;
-            }
-
-            return driver.findElements(nameLocator)
-                    .stream()
-                    .findFirst()
-                    .orElse(null);
-        });
-
-        WebElement field =
-                "input".equalsIgnoreCase(root.getTagName())
-                        || "textarea".equalsIgnoreCase(root.getTagName())
-                        ? root
-                        : root.findElement(
-                        By.cssSelector("input, textarea")
-                );
-
-        wait.until(
-                ExpectedConditions.elementToBeClickable(field)
+        WebElement root = wait.until(driver ->
+                Objects.requireNonNull(findElement(driver.findElements(testIdLocator))
+                        .orElseGet(() -> findElement(driver.findElements(nameLocator)).orElse(null)))
         );
 
+        WebElement field = isTextField(root)
+                ? root
+                : root.findElement(By.cssSelector("input, textarea"));
+
+        field = wait.until(ExpectedConditions.elementToBeClickable(field));
         field.clear();
         field.sendKeys(value);
 
         if (field.getAttribute("value").isBlank()) {
-            throw new AssertionError(
-                    "Field was not populated: " + testIdLocator
-            );
+            throw new AssertionError("Field was not populated: " + testIdLocator);
         }
+    }
+
+    private java.util.Optional<WebElement> findElement(java.util.List<WebElement> elements) {
+        return elements.stream().findFirst();
+    }
+
+    private boolean isTextField(WebElement element) {
+        String tagName = element.getTagName();
+        return "input".equalsIgnoreCase(tagName)
+                || "textarea".equalsIgnoreCase(tagName);
     }
 }
