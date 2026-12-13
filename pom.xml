@@ -19,6 +19,7 @@
         <module>Block7</module>
         <module>Block8</module>
         <module>Block9</module>
+        <module>Block10</module>
     </modules>
 
     <build>
