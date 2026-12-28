@@ -12,14 +12,10 @@ public class DataGrid {
     private final WebDriver driver;
     private final Wait<WebDriver> wait;
 
-    private static final By REQUEST_ROWS =
-            By.xpath("//div[contains(@class,'MuiDataGrid-row')]");
-    private static final By REQUEST_CODE =
-            By.xpath(".//*[@data-field='code']");
-    private static final By CODE_HEADER =
-            By.cssSelector("[role='columnheader'][data-field='code']");
-    private static final By LOADING_OVERLAY =
-            By.cssSelector(".MuiDataGrid-overlay");
+    private static final By REQUEST_ROWS = By.xpath("//div[contains(@class,'MuiDataGrid-row')]");
+    private static final By REQUEST_CODE = By.xpath(".//*[@data-field='code']");
+    private static final By CODE_HEADER = By.cssSelector("[role='columnheader'][data-field='code']");
+    private static final By LOADING_OVERLAY = By.cssSelector(".MuiDataGrid-overlay");
 
     public DataGrid(WebDriver driver, Wait<WebDriver> wait) {
         this.driver = driver;
@@ -37,51 +33,20 @@ public class DataGrid {
         });
     }
 
-    public void sortByCodeAscending() {
+    public void sortByRequestIdAscending() {
         waitUntilLoaded();
 
-        WebElement header = wait.until(driver ->
-                driver.findElements(CODE_HEADER).stream()
-                        .findFirst()
-                        .orElse(null)
-        );
+        WebElement header = wait.until(driver -> driver.findElement(CODE_HEADER));
 
-        String sort = header.getAttribute("aria-sort");
-
-        if (!"ascending".equalsIgnoreCase(sort)) {
+        if (!"ascending".equalsIgnoreCase(header.getAttribute("aria-sort"))) {
             header.click();
-
-            wait.until(driver -> {
-                waitUntilLoaded();
-
-                WebElement updatedHeader =
-                        driver.findElements(CODE_HEADER).stream()
-                                .findFirst()
-                                .orElse(null);
-
-                if (updatedHeader == null) {
-                    return false;
-                }
-
-                String updatedSort =
-                        updatedHeader.getAttribute("aria-sort");
-
-                if ("descending".equalsIgnoreCase(updatedSort)) {
-                    updatedHeader.click();
-                    return false;
-                }
-
-                return "ascending".equalsIgnoreCase(updatedSort)
-                        && isAscending(getVisibleCodes());
-            });
         }
 
-        if (!isAscending(getVisibleCodes())) {
-            throw new AssertionError(
-                    "Request IDs are not sorted ascending: "
-                            + getVisibleCodes()
-            );
-        }
+        wait.until(driver ->
+                "ascending".equalsIgnoreCase(
+                        driver.findElement(CODE_HEADER).getAttribute("aria-sort")
+                ) && isAscending(getVisibleRequests())
+        );
     }
 
     private boolean isAscending(List<String> codes) {
@@ -90,8 +55,8 @@ public class DataGrid {
         }
 
         for (int i = 1; i < codes.size(); i++) {
-            long previous = getCodeNumber(codes.get(i - 1));
-            long current = getCodeNumber(codes.get(i));
+            long previous = getRequestNumber(codes.get(i - 1));
+            long current = getRequestNumber(codes.get(i));
 
             if (previous > current) {
                 return false;
@@ -101,7 +66,7 @@ public class DataGrid {
         return true;
     }
 
-    private long getCodeNumber(String code) {
+    private long getRequestNumber(String code) {
         int separator = code.lastIndexOf('-');
 
         if (separator < 0) {
@@ -115,7 +80,7 @@ public class DataGrid {
         }
     }
 
-    private List<String> getVisibleCodes() {
+    private List<String> getVisibleRequests() {
         List<String> codes = new ArrayList<>();
 
         for (WebElement row : driver.findElements(REQUEST_ROWS)) {

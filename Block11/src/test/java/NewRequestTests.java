@@ -412,6 +412,8 @@ public class NewRequestTests extends BaseTest {
 
         myRequestsPage = Pages.open(driver, wait, MyRequestsPage.class);
         driver.navigate().refresh();
+        myRequestsPage.ajaxTracker().install();
+        myRequestsPage.ajaxTracker().waitUntilIdle();
 
         wait.until(driver ->
                 myRequestsPage.requestRows().stream()
@@ -500,8 +502,7 @@ public class NewRequestTests extends BaseTest {
 
         myRequestsPage = Pages.open(driver, wait, MyRequestsPage.class);
 
-//        myRequestsPage.dataGrid().waitUntilLoaded();
-        myRequestsPage.dataGrid().sortByCodeAscending();
+        myRequestsPage.dataGrid().sortByRequestIdAscending();
 
         By exportButton = By.xpath("//button[contains(., 'Export') or @aria-label='Export']");
         By csvOption = By.xpath("//*[contains(@role, 'menuitem')][contains(., 'CSV')]");
@@ -517,6 +518,22 @@ public class NewRequestTests extends BaseTest {
     @Test
     void requestCodesAreSortedAscending() {
         myRequestsPage = Pages.open(driver, wait, MyRequestsPage.class);
-        myRequestsPage.dataGrid().sortByCodeAscending();
+        myRequestsPage.dataGrid().sortByRequestIdAscending();
+    }
+
+    @Test
+    void highPriorityFilterWaitsForAjax() {
+        myRequestsPage = Pages.open(
+                driver,
+                wait,
+                MyRequestsPage.class
+        );
+
+        myRequestsPage.filterHighPriority();
+
+        Assertions.assertFalse(
+                myRequestsPage.priorities().isEmpty(),
+                "No priority-filter results were loaded"
+        );
     }
 }
